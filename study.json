@@ -1,4 +1,52 @@
 {
-  "name": "Learning workspace",
-  "home": "practice"
+  "name": "Rust · Reading desk",
+  "home": "kindle",
+  "subject": "rust",
+  "catalog": {
+    "cargo new": {
+      "prompt": "How would you create a new Cargo package named island?",
+      "answer": "cargo new island creates a directory with a manifest and starter source.",
+      "related": "https://doc.rust-lang.org/cargo/commands/cargo-new.html"
+    },
+    "cargo init": {
+      "prompt": "Which command creates a package in the current directory?",
+      "answer": "cargo init sets up a package in the current directory.",
+      "related": "https://doc.rust-lang.org/cargo/commands/cargo-init.html"
+    },
+    "cargo build": {
+      "prompt": "How do you compile a Cargo package without launching its binary?",
+      "answer": "cargo build compiles the package. The default development artifacts go under target/debug.",
+      "related": "https://doc.rust-lang.org/cargo/commands/cargo-build.html"
+    },
+    "cargo run": {
+      "prompt": "Which command builds if needed and launches a Cargo binary?",
+      "answer": "cargo run builds and then executes the selected binary.",
+      "related": "https://doc.rust-lang.org/cargo/commands/cargo-run.html"
+    },
+    "cargo test": {
+      "prompt": "How do you run the tests for a Cargo package?",
+      "answer": "cargo test builds and runs the tests.",
+      "related": "https://doc.rust-lang.org/cargo/commands/cargo-test.html"
+    },
+    "cargo check": {
+      "prompt": "How can you check for errors without generating the final binary?",
+      "answer": "cargo check analyzes the package and usually finishes faster than a full build.",
+      "related": "https://doc.rust-lang.org/cargo/commands/cargo-check.html"
+    },
+    "cargo doc": {
+      "prompt": "How can you build local documentation for the package?",
+      "answer": "cargo doc generates documentation. Add --open to view it.",
+      "related": "https://doc.rust-lang.org/cargo/commands/cargo-doc.html"
+    },
+    "cargo clean": {
+      "prompt": "How do you remove Cargo build artifacts?",
+      "answer": "cargo clean removes generated artifacts from the target directory.",
+      "related": "https://doc.rust-lang.org/cargo/commands/cargo-clean.html"
+    },
+    "rustc main.rs": {
+      "prompt": "How do you compile a standalone Rust program in main.rs?",
+      "answer": "rustc main.rs compiles the source. Start the resulting executable separately.",
+      "related": "https://doc.rust-lang.org/book/ch01-02-hello-world.html#compilation-and-execution"
+    }
+  }
 }

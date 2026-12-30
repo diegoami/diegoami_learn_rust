@@ -1,31 +1,25 @@
-# Learning workspace
+# Rust reading desk
 
-## Kindle highlights
+Import Kindle highlights and turn selected passages into Rust questions. This instance starts with an empty library. The [subject configuration](study.json) includes suggested questions for common commands and links to the official documentation.
 
-Run `python3 app/server.py` and open the printed address. Choose **Kindle highlights** to [import a book, review draft questions and return to the original passage](SOURCES.md). Approved cards and ratings stay in ignored local SQLite storage.
+## Start in WSL
 
-Turn a passage into something you can do. Fork this project to adapt the method or try the included practice app with invented data.
-
-## Try a five-minute lesson
-
-Run `python3 app/server.py` with Python 3.11+ and open the printed address. No account, external service or dependencies are needed. Read one rule about an imaginary ferry, paraphrase it, answer from memory and apply it to a new case. Check your reasoning and set a return date. Refresh to see the saved attempt.
-
-[Study process](docs/process.md) · [Architecture and data ownership](docs/architecture.md) · [Optional Rust and Foliole walkthrough](FOLIOLE.md)
-
-## Make it yours
-
-A public fork works for improving this method and sharing fictional lessons. GitHub [keeps forks of public projects public](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks). For personal work create a separate **empty private** repository, then use a fresh clone. Replace YOUR_NAME and verify the destination before adding personal data.
+Use Python 3.11 or newer. No packages or API keys are needed.
 
 ```bash
-git clone --single-branch https://github.com/diegoami/learning_workspace.git my-lab
-cd my-lab
-git remote rename origin upstream
-git remote set-url --push upstream DISABLED
-git remote add origin https://github.com/YOUR_NAME/my-lab.git
-git config remote.pushDefault origin
-git push -u origin main
+git clone https://github.com/diegoami/diegoami_learn_rust.git
+cd diegoami_learn_rust
+python3 app/server.py
 ```
 
-Copy demo/lessons.json to personal/lessons.json in the private copy and adapt it. The public ignore rules exclude personal/ as a precaution. Remove that one exclusion **only in the private copy** and run `python3 app/server.py --personal`. Commit lessons and individual learning records selectively. See [the update procedure](docs/architecture.md) before merging template changes.
+Open the exact address printed by the server, usually http://127.0.0.1:8765/kindle. If the port is occupied the app chooses a free one.
 
-The original Rust chapter is a reusable licensed example. No study history is bundled. Foliole is an optional reading tool. The practice app works independently.
+1. Select one book at [Kindle Notebook](https://read.amazon.com/notebook). Enter its title and edition, then paste the highlights including the location headings. You can also load a prepared question JSON directly.
+2. Choose **Preview questions**. Edit any draft or select part of a highlight and click **Hide selection**. Uncheck unwanted entries.
+3. **Save selected** opens the review deck. Recall silently, reveal and rate. **View original highlight** displays the quote and links. The Kindle link opens the notebook unless you supplied a more specific URL.
+
+[Import formats and storage](SOURCES.md) · [Rust Book Chapter 4](courses/rust/chapter-04/00-start.md) · [Foliole walkthrough](FOLIOLE.md) · [Public template](https://github.com/diegoami/learning_workspace)
+
+## Privacy
+
+Treat this as a public code repository. Keep source files, notes and exports outside the checkout. The ignored local database holds approvals and ratings. Stop the app before backing up .local/kindle.sqlite3 privately. Git does not transfer your study history. The local service has no login or automatic scheduling.
