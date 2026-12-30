@@ -1,5 +1,5 @@
 {
-  "name": "Rust · Reading desk",
+  "name": "Rust \u00b7 Reading desk",
   "home": "kindle",
   "subject": "rust",
   "catalog": {
@@ -48,5 +48,406 @@
       "answer": "rustc main.rs compiles the source. Start the resulting executable separately.",
       "related": "https://doc.rust-lang.org/book/ch01-02-hello-world.html#compilation-and-execution"
     }
-  }
+  },
+  "example": {
+    "title": "Rust workshop",
+    "text": "Pink Markierung | Stelle: 42\nrand::thread_rng().gen_range(1..=100);"
+  },
+  "rules": [
+    {
+      "match": "thread_rng.*gen_range",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do I generate a random integer from 1 through 100 in Rust?",
+          "answer": "cargo add rand@0.8\n\nuse rand::Rng;\nfn main() {\n    let n = rand::thread_rng().gen_range(1..=100);\n    println!(\"{n}\");\n}",
+          "why": "Run the Cargo command in your project and put the Rust code in src/main.rs. In rand 0.8 the Rng trait provides gen_range. The equals sign includes 100. Newer examples can use a different API.",
+          "hook": "Get a generator, then give it a range.",
+          "practice": "Roll two six-sided dice independently and print their sum."
+        },
+        {
+          "kind": "Concept",
+          "prompt": "Which Rust range includes both endpoints?",
+          "answer": "1..=100",
+          "why": "The upper bound is excluded in 1..100.",
+          "hook": "The equals sign lets the last number in.",
+          "practice": "Write the range for a die."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#generating-a-random-number"
+    },
+    {
+      "match": "^cargo new$",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How would you create a new Cargo package named island?",
+          "answer": "cargo new island",
+          "why": "cargo new island creates a directory with a manifest and starter source.",
+          "hook": "New package, new directory.",
+          "practice": "Try this in a scratch directory with a small Rust program."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch01-03-hello-cargo.html#creating-a-project-with-cargo"
+    },
+    {
+      "match": "^cargo init$",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "Which command creates a package in the current directory?",
+          "answer": "cargo init",
+          "why": "cargo init sets up a package in the current directory.",
+          "hook": "Think of the action first, then say the command: cargo init.",
+          "practice": "Try this in a scratch directory with a small Rust program."
+        }
+      ]
+    },
+    {
+      "match": "^cargo build$",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do you compile a Cargo package without launching its binary?",
+          "answer": "cargo build",
+          "why": "cargo build compiles the package. The default development artifacts go under target/debug.",
+          "hook": "Build the engine, leave it parked.",
+          "practice": "Try this in a scratch directory with a small Rust program."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch01-03-hello-cargo.html#building-and-running-a-cargo-project"
+    },
+    {
+      "match": "^cargo run$",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "Which command builds if needed and launches a Cargo binary?",
+          "answer": "cargo run",
+          "why": "cargo run builds and then executes the selected binary.",
+          "hook": "Run includes the build.",
+          "practice": "Try this in a scratch directory with a small Rust program."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch01-03-hello-cargo.html#building-and-running-a-cargo-project"
+    },
+    {
+      "match": "^cargo test$",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do you run the tests for a Cargo package?",
+          "answer": "cargo test",
+          "why": "cargo test builds and runs the tests.",
+          "hook": "Think of the action first, then say the command: cargo test.",
+          "practice": "Try this in a scratch directory with a small Rust program."
+        }
+      ]
+    },
+    {
+      "match": "^cargo check$",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How can you check for errors without generating the final binary?",
+          "answer": "cargo check",
+          "why": "cargo check analyzes the package and usually finishes faster than a full build.",
+          "hook": "Think of the action first, then say the command: cargo check.",
+          "practice": "Try this in a scratch directory with a small Rust program."
+        }
+      ]
+    },
+    {
+      "match": "^cargo doc$",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How can you build local documentation for the package?",
+          "answer": "cargo doc",
+          "why": "cargo doc generates documentation. Add --open to view it.",
+          "hook": "Think of the action first, then say the command: cargo doc.",
+          "practice": "Try this in a scratch directory with a small Rust program."
+        }
+      ]
+    },
+    {
+      "match": "^cargo clean$",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do you remove Cargo build artifacts?",
+          "answer": "cargo clean",
+          "why": "cargo clean removes generated artifacts from the target directory.",
+          "hook": "Think of the action first, then say the command: cargo clean.",
+          "practice": "Try this in a scratch directory with a small Rust program."
+        }
+      ]
+    },
+    {
+      "match": "^rustc main.rs$",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do you compile a standalone Rust program in main.rs?",
+          "answer": "rustc main.rs",
+          "why": "rustc main.rs compiles the source. Start the resulting executable separately.",
+          "hook": "The c stands for compiler.",
+          "practice": "Try this in a scratch directory with a small Rust program."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch01-02-hello-world.html#compilation-and-execution"
+    },
+    {
+      "match": "^let mut .*String::new",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do I create an empty String that I can append to?",
+          "answer": "let mut line = String::new();",
+          "why": "String::new starts empty. mut allows later changes.",
+          "hook": "New gives you the page. Mut lets you write.",
+          "practice": "Append a word with push_str."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#storing-values-with-variables"
+    },
+    {
+      "match": "stdin\\(\\).*read_line|stdin\\(\\)\\s*\\.read_line",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do I read a line from the terminal?",
+          "answer": "let mut line = String::new();\nstd::io::stdin().read_line(&mut line).expect(\"input failed\");",
+          "why": "The method appends to a borrowed buffer. expect panics on an I/O error.",
+          "hook": "Prepare, lend, check.",
+          "practice": "Read a second line into a cleared buffer."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#receiving-user-input"
+    },
+    {
+      "match": "std::io::stdin",
+      "cards": [
+        {
+          "kind": "Technique",
+          "prompt": "How can I call stdin without an import?",
+          "answer": "std::io::stdin()",
+          "why": "The full path resolves the function from the standard library.",
+          "hook": "Use the full address when you lack a shortcut.",
+          "practice": "Rewrite it using use std::io;"
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#receiving-user-input"
+    },
+    {
+      "match": "read_line.*Result",
+      "cards": [
+        {
+          "kind": "Concept",
+          "prompt": "Where do the input text and byte count go?",
+          "answer": "The buffer gets the text. Ok(n) contains the byte count.",
+          "why": "An I/O error produces Err. A trailing newline counts toward n.",
+          "hook": "The bag holds the goods, the receipt gives the count.",
+          "practice": "Read a line and print its byte count."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#handling-potential-failure-with-result"
+    },
+    {
+      "match": "^println!",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do I print a variable inside a message?",
+          "answer": "println!(\"Score: {score}\");",
+          "why": "Named capture inserts the value using Display.",
+          "hook": "Braces mark a slot.",
+          "practice": "Print two variables in one message."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#printing-values-with-println-placeholders"
+    },
+    {
+      "match": "cargo doc --open",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How can I browse installed dependency documentation?",
+          "answer": "cargo doc --open",
+          "why": "Cargo builds local documentation for the project and dependencies and opens it.",
+          "hook": "Build the manual, open the manual.",
+          "practice": "Find Rng for your installed rand version."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#generating-a-random-number"
+    },
+    {
+      "match": "^std::cmp::Ordering",
+      "cards": [
+        {
+          "kind": "Technique",
+          "prompt": "How do I compare two integers and get a three-way result?",
+          "answer": "let order = a.cmp(&b);",
+          "why": "Ordering has Less, Equal and Greater variants. The receiver is the left operand.",
+          "hook": "Read a compared with b from left to right.",
+          "practice": "Reverse the operands and predict the result."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number"
+    },
+    {
+      "match": "trim\\(\\).*parse",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do I retry invalid numeric input inside a loop?",
+          "answer": "let n: u32 = match line.trim().parse() {\n    Ok(n) => n,\n    Err(_) => continue,\n};",
+          "why": "Trim removes the newline. The type guides parsing. Invalid input restarts the loop.",
+          "hook": "Trim, convert, retry.",
+          "practice": "Try a negative number and trailing spaces."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#handling-invalid-input"
+    },
+    {
+      "match": "match .*cmp\\(",
+      "cards": [
+        {
+          "kind": "Pattern",
+          "prompt": "How do I branch on a three-way comparison?",
+          "answer": "use std::cmp::Ordering::*;\nmatch a.cmp(&b) {\n    Less => println!(\"lower\"),\n    Equal => println!(\"equal\"),\n    Greater => println!(\"higher\"),\n}",
+          "why": "Each match arm covers one possible Ordering value.",
+          "hook": "Less, level, larger.",
+          "practice": "Turn the equal branch into a loop exit."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#quitting-after-a-correct-guess"
+    },
+    {
+      "match": "shadowing",
+      "cards": [
+        {
+          "kind": "Concept",
+          "prompt": "How can the same name change type in Rust?",
+          "answer": "let s = \"hello\";\nlet s = s.len();",
+          "why": "A second let creates a new binding. Reassignment with mut must keep the original type.",
+          "hook": "Same label, new box.",
+          "practice": "Try the second line without let."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#shadowing"
+    },
+    {
+      "match": "let\\s*\\(",
+      "cards": [
+        {
+          "kind": "Technique",
+          "prompt": "How do I unpack a tuple?",
+          "answer": "let (a, b, _) = point;",
+          "why": "Patterns bind by position. _ ignores a field.",
+          "hook": "Match the shape.",
+          "practice": "Bind only the middle field."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch03-02-data-types.html#the-tuple-type"
+    },
+    {
+      "match": ":\\s*\\(i32",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do I group values with different types?",
+          "answer": "let point: (i32, f64, u8) = (4, 1.5, 2);",
+          "why": "Each tuple position has its own type.",
+          "hook": "A row with typed columns.",
+          "practice": "Access the third field with .2."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch03-02-data-types.html#the-tuple-type"
+    },
+    {
+      "match": "\\[i32;",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do I declare a fixed-size integer array?",
+          "answer": "let a: [i32; 3] = [1, 2, 3];",
+          "why": "Both element type and length belong to the array type.",
+          "hook": "Type first, count second.",
+          "practice": "Change just the declared length and inspect the error."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch03-02-data-types.html#the-array-type"
+    },
+    {
+      "match": "=\\s*\\[\\d+;",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do I repeat an initial value in an array?",
+          "answer": "let a = [7; 4];",
+          "why": "This creates four sevens. A comma would give two elements.",
+          "hook": "What, then how many.",
+          "practice": "Create eight zeros."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch03-02-data-types.html#the-array-type"
+    },
+    {
+      "match": "=\\s*\\{",
+      "cards": [
+        {
+          "kind": "Technique",
+          "prompt": "How can I compute a value in a block?",
+          "answer": "let n = { let x = 4; x * 2 };",
+          "why": "The last expression supplies the value. Local bindings stay inside.",
+          "hook": "The last expression leaves the room.",
+          "practice": "Compute the square of a temporary value."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html#statements-and-expressions"
+    },
+    {
+      "match": "semicolon",
+      "cards": [
+        {
+          "kind": "Pitfall",
+          "prompt": "Why does a block sometimes yield ()?",
+          "answer": "{ 2 + 3; } yields ().\n{ 2 + 3 } yields 5.",
+          "why": "A trailing semicolon discards the expression result.",
+          "hook": "The semicolon drops the result.",
+          "practice": "Fix a function that promises i32 but returns ()."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html#statements-and-expressions"
+    },
+    {
+      "match": "=\\s*if\\b",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do I assign a value conditionally?",
+          "answer": "let cost = if member { 5 } else { 8 };",
+          "why": "The branches yield compatible types and the chosen value becomes cost.",
+          "hook": "Choose a branch, keep its value.",
+          "practice": "Return two different string literals."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch03-05-control-flow.html#using-if-in-a-let-statement"
+    },
+    {
+      "match": "^cargo update$",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How do I refresh the versions locked by Cargo?",
+          "answer": "cargo update",
+          "why": "Cargo updates Cargo.lock within the version requirements in Cargo.toml. Review the diff before committing it.",
+          "hook": "Keep the rules, refresh the lock.",
+          "practice": "Compare Cargo.lock before and after the command."
+        }
+      ],
+      "related": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html#updating-a-crate-to-get-a-new-version"
+    }
+  ]
 }
