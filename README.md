@@ -1,8 +1,9 @@
 # Rust reading desk
+**[Rust reading desk](STUDY.md)** · Run `npm ci` and `npm start` with Node.js 24+ for recipe suggestions and scheduled practice.
 
 Import Kindle highlights and turn selected passages into Rust questions. This instance starts with an empty library. The [subject configuration](study.json) includes suggested questions for common commands and links to the official documentation.
 
-## Start in WSL
+## Earlier Python app in WSL
 
 Use Python 3.11 or newer. No packages or API keys are needed.
 
